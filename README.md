@@ -123,6 +123,7 @@ Start the server first (`node server.mjs --key rsk_xxxxxxxx`, your API key from 
 | [`arm_reach_her.py`](python/arm_reach_her.py) | [tutorial 10](https://robotics.dinno.be/tutorial-rl-arm-reach.html): SAC + Hindsight Experience Replay, the arm touches a point | `stable-baselines3 gymnasium` |
 | [`stand_rl.py`](python/stand_rl.py) | [tutorial 11](https://robotics.dinno.be/tutorial-rl-stand-row.html): the OpenMANIPULATOR-X stands blocks in a row | – |
 | [`go2_track_yolo.py`](python/go2_track_yolo.py) | [tutorial 12](https://robotics.dinno.be/tutorial-rl-go2-path.html): the Unitree Go2 follows the path with the YOLO model of tutorial 8 and a PPO policy, in the simulator and on the real Go2 | `ultralytics stable-baselines3 gymnasium` (`unitree_webrtc_connect` for the real dog) |
+| [`go2_relay.py`](python/go2_relay.py) | lets the Go2 and G1 simulator pages connect to the real robot over WebRTC (the cards *Real Go2* / *Real G1*): it hands the robot the connection offer, on http://127.0.0.1:8091; then browser and robot talk directly, see [below](#unitree-go2-and-g1) | – |
 | [`xarm_robot.py`](python/xarm_robot.py), [`xarm_demo.py`](python/xarm_demo.py), [`xarm_bridge.py`](python/xarm_bridge.py) | one Python interface for the simulated and the real xArm, see [below](#the-real-xarm-6--7-one-python-interface-digital-twin-follow) | `xarm-python-sdk` (real arm) |
 | [`tello_bridge.py`](python/tello_bridge.py) | the Tello EDU simulator page flies a real DJI Tello EDU and shows its video, see [below](#dji-tello-edu) | `websockets av pillow` |
 | [`jaguar_bridge.py`](python/jaguar_bridge.py) | the DrRobot Jaguar 4x4 Wheel page shows and drives the real Jaguar, and PC programs (`robot.py --ip 127.0.0.1`) drive the simulated one, see [below](#drrobot-jaguar-4x4-wheel) | `websockets` |
@@ -634,6 +635,10 @@ On the real robot the same messages are `await conn.datachannel.pub_sub.publish_
 "parameter": …})` and `conn.datachannel.pub_sub.publish_without_callback(topic, data)`. Every answer comes back as a
 `webrtc` event (`code` 0 = done). The G1 refuses a state change it can't make with code 1002 and an unknown state with
 1003, as the robot does; other refusals of the simulator have code −1 and say why in `msg`.
+The pages themselves also drive a real Go2 or G1 on your network (the card *Real Go2* / *Real G1*): run
+`python python/go2_relay.py` on the PC with the browser (standard library only; a page on https may not call the robot's
+http signalling itself), close the Unitree app, give the robot's IP and press Connect. The console's messages then go to the
+simulator, the real robot or both.
 Go2: the API ids changed with firmware 1.1.7 (MCF, the default here: e.g. HandStand 2044, BackFlip 2043); pick the
 older firmware under Setup or with `options={"fw": "classic"}` (`indexGo2.php?fw=classic`); with the older firmware the AI tricks need
 `rt/api/motion_switcher/request` `api_id 1002` `{"name": "ai"}` first. Also simulated: `rt/api/vui/request` (LED colour
