@@ -575,8 +575,10 @@ the API): `botopia` (the Kyosho Mini-Z 50x50 Race track), `corridor` (the Corrid
 track as an earth path in the grass, with pebbles, puddles, a hedge in the middle of the loop, bushes and trees; the
 lane `track` works there as on the course, so `track_yolo.py` and `go2_track_yolo.py` take `--world park`). The
 examples of the [world editor](https://robotics.dinno.be/design-your-world.html) are built in too: `house` (a house with
-a garden), `hospital` (a hospital ward with lifts), `warehouse` (pallet racks and aisles) and `maze` (the maze of
-tutorial 14). Worlds that users build themselves stay in their own browser, so the API does not have them.
+a garden), `hospital` (a hospital ward with lifts), `warehouse` (pallet racks and aisles), `shelves` (shelf carts, the
+MiR250's world), `maze` (the maze of tutorial 14) and `stage` (Stage Truss: a stage truss on a 20 × 20 m concrete floor
+with five ArUco signs on posts, OpenCV `DICT_4X4_50`: id 0 in the middle at 1 m high, ids 1–4 around it; the G1 starts
+there). Worlds that users build themselves stay in their own browser, so the API does not have them.
 
 ```python
 env = api.create("go2", "track", options={"world": "park"})
@@ -635,6 +637,8 @@ On the real robot the same messages are `await conn.datachannel.pub_sub.publish_
 "parameter": …})` and `conn.datachannel.pub_sub.publish_without_callback(topic, data)`. Every answer comes back as a
 `webrtc` event (`code` 0 = done). The G1 refuses a state change it can't make with code 1002 and an unknown state with
 1003, as the robot does; other refusals of the simulator have code −1 and say why in `msg`.
+The G1 starts in the Stage Truss world (`stage`, with its ArUco signs); `options={"world": "course"}` puts it on the
+obstacle course.
 The pages themselves also drive a real Go2 or G1 on your network (the card *Real Go2* / *Real G1*): run
 `python python/go2_relay.py` on the PC with the browser (standard library only; a page on https may not call the robot's
 http signalling itself), close the Unitree app, give the robot's IP and press Connect. The console's messages then go to the

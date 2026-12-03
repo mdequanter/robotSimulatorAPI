@@ -69,6 +69,30 @@
   {
    "id": "park",
    "label": "Park with the ε track"
+  },
+  {
+   "id": "house",
+   "label": "House with garden"
+  },
+  {
+   "id": "hospital",
+   "label": "Hospital ward"
+  },
+  {
+   "id": "warehouse",
+   "label": "Warehouse"
+  },
+  {
+   "id": "shelves",
+   "label": "Shelves"
+  },
+  {
+   "id": "maze",
+   "label": "Maze"
+  },
+  {
+   "id": "stage",
+   "label": "Stage Truss"
   }
  ],
  "robots": [
