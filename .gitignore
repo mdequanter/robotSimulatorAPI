@@ -3,3 +3,8 @@ __pycache__/
 house_data/
 runs/
 /yolo11n.pt
+go2_data/
+track_data/
+weights/
+/yolo11n-seg.pt
+/go2_path_ppo.zip
